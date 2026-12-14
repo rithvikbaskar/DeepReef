@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a sighting — DeepReef</title>
+<script>(function(){try{var t=localStorage.getItem("dr_theme");
+if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+document.documentElement.setAttribute("data-theme",t);}catch(e){
+document.documentElement.setAttribute("data-theme","light");}})();</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 36V22M20 22c0-5 4-6 4-11M20 22c0-5-4-6-4-11M24 11c0-3 3-4 3-7M16 11c0-3-3-4-3-7"
+              stroke="#0e5c5c" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="20" cy="34" r="3" fill="#a9854f"/>
+      </svg>
+      <span class="brand-text"><strong>DeepReef</strong><small>Coral Reef Health Portal</small></span>
+    </a>
+    <nav class="top-nav"><a href="index.html">Home</a><a href="news.html">News</a><a href="report.html" data-role="diver" class="active">Report</a><a href="dashboard.html" data-role="researcher">Dashboard</a></nav>
+    <div class="header-tools">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Light / dark">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Menu</span>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="drawer-nav">
+    <p class="nav-label">Explore</p>
+    <a href="index.html">Home</a>
+    <a href="news.html">News &amp; Updates</a>
+    <a href="report.html" data-role="diver">Report a Sighting</a>
+    <a href="dashboard.html" data-role="researcher">Researcher Dashboard</a>
+    <p class="nav-label">Account</p>
+    <a href="login.html?role=diver">Diver Login</a>
+    <a href="login.html?role=researcher">Researcher Login</a>
+    <a href="login.html?mode=signup">Create Diver / Researcher Account</a>
+    <a href="#" id="logoutLink" class="danger hidden">Logout</a>
+  </nav>
+  <div class="drawer-foot" id="drawerUser">Checking session…</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main>
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:26px">
+      <div>
+        <p class="kicker">Field record</p>
+        <h1 style="margin-bottom:4px">Report a reef sighting</h1>
+        <p class="muted" style="margin:0">One photograph, one site, one observation. Records are reviewed by a researcher before they count.</p>
+      </div>
+      <span class="stamp" id="whoStamp"></span>
+    </div>
+
+    <div id="signinNotice" class="notice hidden">
+      You are not signed in. <a href="login.html?role=diver">Sign in as a diver</a> or
+      <a href="login.html?mode=signup">create an account</a> to submit a record.
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <form id="reportForm" novalidate>
+          <div class="field">
+            <label for="siteSelect">Reef site</label>
+            <select id="siteSelect" required>
+              <option value="">Loading sites…</option>
+            </select>
+            <div class="hint" id="siteCoords"></div>
+          </div>
+
+          <div class="field">
+            <label for="photoInput">Photograph</label>
+            <input type="file" id="photoInput" accept="image/*" capture="environment"
+                   style="width:100%;padding:9px;border:1px solid var(--line);border-radius:4px;background:#fff">
+            <div class="hint">A clear, well-lit frame of the colony. Images are resized before upload.</div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Field notes</label>
+            <textarea id="notes" placeholder="Depth, extent of paling, algal colonisation, visibility, recent weather…" maxlength="1000"></textarea>
+            <div class="hint"><span id="noteCount">0</span>/1000 characters</div>
+          </div>
+
+          <div id="formMsg" class="msg error hidden"></div>
+          <button class="btn" type="submit" id="submitBtn">Submit record</button>
+          <a class="btn ghost" href="dashboard.html" id="dashLink" style="margin-left:8px">View records</a>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 style="margin-top:0">Photograph preview</h3>
+          <div class="preview" id="preview">No photograph selected.</div>
+          <div class="result hidden" id="result">
+            <div class="lbl muted" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase">Indicative classification</div>
+            <div class="label" id="resultLabel">—</div>
+            <div class="conf" id="resultConf"></div>
+            <p class="refs" style="margin:10px 0 0">
+              Colour and texture heuristic. A trained model can replace this step — the record format stays the same.
+            </p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3 style="margin-top:0">Recording guidance</h3>
+          <ul style="margin:0;padding-left:18px;font-size:.9rem;color:#33424c">
+            <li>Photograph in natural light, without flash</li>
+            <li>Include both healthy and affected colonies where possible</li>
+            <li>Note depth and the share of the colony affected</li>
+            <li>Never touch, stand on or fragment coral</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div class="brandline">DeepReef</div>
+      <p>Citizen-science coral reef monitoring and restoration reporting for India's reefs —
+         diver sightings, researcher verification, live sea temperature.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Rithvik Basker<br>Dept. of AIML<br>Dr. N.G.P. Arts and Science College<br>Coimbatore, Tamil Nadu</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <p><a href="index.html">Home</a></p>
+      <p><a href="news.html">News &amp; updates</a></p>
+      <p><a href="report.html">Report a sighting</a></p>
+      <p><a href="dashboard.html">Researcher dashboard</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>DeepReef · Rithvik Basker</span>
+    <span>Sea temperature: Open-Meteo Marine · Headlines: Google News</span>
+  </div>
+</footer>
+<script src="js/theme.js"></script>
+<script src="js/common.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

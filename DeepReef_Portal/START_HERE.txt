@@ -1,0 +1,35 @@
+DeepReef - complete application
+===============================
+
+WHAT IS IN THIS FOLDER
+  server.py            the whole backend (Python standard library only)
+  index.html           home: live reef temperature + news
+  news.html            full news feed
+  report.html          report a sighting (divers only, login required)
+  dashboard.html       verification dashboard (researchers only)
+  login.html           sign in OR create an account, with OTP
+  css/ js/ assets/     styling, scripts and background photograph
+  DeepReef_Preview.html  a single-file preview (no server needed)
+  test_e2e.py          34 automated checks
+  README.md            full documentation
+
+HOW TO RUN
+  1. Open this folder in VS Code (File > Open Folder).
+  2. Open a terminal (Ctrl + `) and run:
+
+         python server.py
+
+     (on Windows, if "python" is not recognised, use:  py server.py)
+     You can also double-click run_windows.bat.
+
+  3. Your browser opens at http://localhost:8000
+
+  No pip install is needed. Requires Python 3.8 or newer.
+
+FIRST THINGS TO TRY
+  * Sign in / create an account (the OTP is shown on screen in demo mode).
+  * As a diver: report a sighting with a photo.
+  * As a researcher: verify that record on the dashboard.
+  * Toggle light / dark with the button in the header.
+
+Data is stored locally in data/deepreef.db (created on first run).
