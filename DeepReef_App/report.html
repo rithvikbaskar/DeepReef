@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepReef — Coral reef monitoring & restoration</title>
+<title>Report a sighting — DeepReef</title>
 <script>(function(){try{var t=localStorage.getItem("dr_theme");
 if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
 document.documentElement.setAttribute("data-theme",t);}catch(e){
@@ -21,7 +21,7 @@ document.documentElement.setAttribute("data-theme","light");}})();</script>
       </svg>
       <span class="brand-text"><strong>DeepReef</strong><small>Coral Reef Health Portal</small></span>
     </a>
-    <nav class="top-nav"><a href="index.html" class="active">Home</a><a href="news.html">News</a><a href="report.html" data-role="diver">Report</a><a href="dashboard.html" data-role="researcher">Dashboard</a></nav>
+    <nav class="top-nav"><a href="index.html">Home</a><a href="news.html">News</a><a href="report.html" data-role="diver" class="active">Report</a><a href="dashboard.html" data-role="researcher">Dashboard</a></nav>
     <div class="header-tools">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Light / dark">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -61,79 +61,7 @@ document.documentElement.setAttribute("data-theme","light");}})();</script>
   <div class="drawer-foot" id="drawerUser">Checking session…</div>
 </aside>
 <div class="scrim" id="scrim"></div>
-<section class="hero">
-  <div class="hero-inner">
-    <p class="hero-kicker">Citizen science · Indian coral reefs</p>
-    <h1>Coral Reef Monitoring &amp; Restoration</h1>
-    <p class="hero-sub">Live sea temperature across eight reef sites, sightings reported by divers,
-       and every record checked by a researcher.</p>
-    <div class="hero-actions">
-      <a class="btn light" href="report.html">Report a sighting</a>
-      <a class="btn outline" href="news.html">News &amp; updates</a>
-    </div>
-  </div>
-</section>
-
-<main>
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head with-rule">
-        <p class="kicker">About</p>
-        <h2>Watching India's reefs, record by record</h2>
-        <p>DeepReef brings together what divers see, what satellites measure and what researchers
-           confirm — so change on a reef is documented rather than estimated.</p>
-      </div>
-      <div class="grid c4">
-        <div class="stat"><div class="num" id="statTotal">–</div><div class="lbl">Sightings</div></div>
-        <div class="stat"><div class="num" id="statVerified">–</div><div class="lbl">Verified</div></div>
-        <div class="stat"><div class="num" id="statUsers">–</div><div class="lbl">Members</div></div>
-        <div class="stat"><div class="num" id="statSites">–</div><div class="lbl">Reef sites</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="row-head">
-        <div>
-          <p class="kicker" style="margin-bottom:6px">Live</p>
-          <h2>Reef pulse</h2>
-        </div>
-        <span class="stamp"><span class="live-dot"></span><span id="condStamp">Reading sea temperature…</span></span>
-      </div>
-      <div class="grid c4" id="condGrid">
-        <div class="card cond"><div class="skeleton">Fetching live sea-surface temperature…</div></div>
-      </div>
-      <p class="refs" style="margin-top:16px">
-        Indicative heat-stress reading. Official alerts: INCOIS and NOAA Coral Reef Watch.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="ticker" style="margin-bottom:34px">
-        <span class="tag">Live</span>
-        <div class="track"><span id="tickerText">Loading the newest coral news…</span></div>
-      </div>
-      <div class="row-head">
-        <div>
-          <p class="kicker" style="margin-bottom:6px">Headlines</p>
-          <h2>Latest coral news</h2>
-        </div>
-        <span class="stamp">
-          <span id="newsStamp">Loading…</span>
-          <button class="refresh-btn" id="refreshNews" type="button">↻ Refresh</button>
-        </span>
-      </div>
-      <div class="card">
-        <ul class="news" id="newsList">
-          <li><p class="muted" style="margin:0">Fetching the latest coral headlines…</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</main>
+<main></main>
 <footer class="footer">
   <div class="wrap">
     <div>
@@ -160,6 +88,6 @@ document.documentElement.setAttribute("data-theme","light");}})();</script>
 </footer>
 <script src="js/theme.js"></script>
 <script src="js/common.js"></script>
-<script src="js/home.js"></script>
+
 </body>
 </html>

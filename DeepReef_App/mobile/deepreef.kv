@@ -1,0 +1,598 @@
+#:import dp kivy.metrics.dp
+
+# ============================================================
+# DeepReef — mobile UI (Kivy language)
+# ============================================================
+
+<Labeled@BoxLayout>:
+    text: ""
+    orientation: "vertical"
+    spacing: dp(3)
+    size_hint_y: None
+    height: dp(66)
+    Label:
+        text: root.text
+        font_size: "11sp"
+        bold: True
+        color: (0.25, 0.36, 0.42, 1)
+        size_hint_y: None
+        height: dp(16)
+        text_size: self.width, None
+        halign: "left"
+    TextInput:
+        id: inp
+        multiline: False
+        font_size: "15sp"
+        padding: dp(8), dp(8)
+
+<LabeledArea@BoxLayout>:
+    text: ""
+    orientation: "vertical"
+    spacing: dp(3)
+    size_hint_y: None
+    height: dp(112)
+    Label:
+        text: root.text
+        font_size: "11sp"
+        bold: True
+        color: (0.25, 0.36, 0.42, 1)
+        size_hint_y: None
+        height: dp(16)
+        text_size: self.width, None
+        halign: "left"
+    TextInput:
+        id: inp
+        multiline: True
+        font_size: "13sp"
+        padding: dp(8), dp(8)
+
+<SpinnerField@BoxLayout>:
+    text: ""
+    values: []
+    selected: ""
+    orientation: "vertical"
+    spacing: dp(3)
+    size_hint_y: None
+    height: dp(72)
+    Label:
+        text: root.text
+        font_size: "11sp"
+        bold: True
+        color: (0.25, 0.36, 0.42, 1)
+        size_hint_y: None
+        height: dp(16)
+        text_size: self.width, None
+        halign: "left"
+    Spinner:
+        id: spin
+        text: root.selected
+        values: root.values
+        size_hint_y: None
+        height: dp(40)
+
+<ActionButton@Button>:
+    size_hint_y: None
+    height: dp(46)
+    font_size: "14sp"
+    bold: True
+    background_normal: ""
+    background_color: (0.04, 0.37, 0.42, 1)
+    color: (1, 1, 1, 1)
+
+<GhostButton@Button>:
+    size_hint_y: None
+    height: dp(42)
+    font_size: "13sp"
+    background_normal: ""
+    background_color: (0.90, 0.95, 0.96, 1)
+    color: (0.04, 0.28, 0.32, 1)
+
+<RecordRow@BoxLayout>:
+    sid: ""
+    site: ""
+    label: ""
+    confidence: ""
+    reporter: ""
+    verified: ""
+    screen: None
+    orientation: "vertical"
+    padding: dp(10)
+    spacing: dp(2)
+    size_hint_y: None
+    height: dp(86)
+    canvas.before:
+        Color:
+            rgba: (1, 1, 1, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(8)]
+        Color:
+            rgba: (0.86, 0.92, 0.94, 1)
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(8))
+            width: 1
+    Label:
+        text: "#" + root.sid + "  " + root.site + "   " + root.label + "  " + root.confidence
+        font_size: "12sp"
+        bold: True
+        color: (0.05, 0.18, 0.24, 1)
+        halign: "left"
+        text_size: self.width, None
+        size_hint_y: None
+        height: dp(20)
+    Label:
+        text: root.reporter + " · " + root.verified
+        font_size: "10sp"
+        color: (0.35, 0.45, 0.50, 1)
+        halign: "left"
+        text_size: self.width, None
+        size_hint_y: None
+        height: dp(18)
+    Button:
+        text: "Verify" if root.verified == "Pending" else "Verified"
+        font_size: "11sp"
+        size_hint_y: None
+        height: dp(28)
+        background_normal: ""
+        background_color: (0.04, 0.37, 0.42, 1) if root.verified == "Pending" else (0.80, 0.88, 0.90, 1)
+        color: (1, 1, 1, 1) if root.verified == "Pending" else (0.25, 0.35, 0.40, 1)
+        disabled: root.verified != "Pending"
+        on_release: root.screen.verify(root.sid) if root.screen else None
+
+# ------------------------------------------------------------
+<LoginScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: (0.02, 0.13, 0.20, 1)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(92)
+            orientation: "vertical"
+            padding: dp(18), dp(14)
+            Label:
+                text: "DeepReef"
+                font_size: "30sp"
+                bold: True
+                color: (1, 1, 1, 1)
+                halign: "left"
+                text_size: self.width, None
+            Label:
+                text: "Coral reef monitoring & restoration"
+                font_size: "12sp"
+                color: (0.62, 0.86, 0.88, 1)
+                halign: "left"
+                text_size: self.width, None
+
+        ScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                padding: dp(16)
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+
+                Label:
+                    text: "Sign in" if root.mode == "signin" else ("Create account" if root.mode == "signup" else "Verify your e-mail")
+                    font_size: "17sp"
+                    bold: True
+                    color: (1, 1, 1, 1)
+                    size_hint_y: None
+                    height: dp(30)
+                    halign: "left"
+                    text_size: self.width, None
+
+                Label:
+                    text: root.message
+                    color: (1, 0.78, 0.55, 1)
+                    font_size: "12sp"
+                    size_hint_y: None
+                    height: dp(34) if root.message else dp(0)
+                    text_size: self.width, None
+                    halign: "left"
+
+                # ---------- sign in ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    opacity: 1 if root.mode == "signin" else 0
+                    disabled: root.mode != "signin"
+
+                    Labeled:
+                        id: username
+                        text: "Username"
+                    Labeled:
+                        id: password
+                        text: "Password"
+                    SpinnerField:
+                        id: role
+                        text: "Account type"
+                        values: ["diver", "researcher"]
+                        selected: "diver"
+                    ActionButton:
+                        text: "Sign in"
+                        on_release: root.do_login()
+                    GhostButton:
+                        text: "Create a new account"
+                        on_release: root.mode = "signup"
+
+                # ---------- sign up ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    opacity: 1 if root.mode == "signup" else 0
+                    disabled: root.mode != "signup"
+
+                    Labeled:
+                        id: su_username
+                        text: "Choose a username"
+                    Labeled:
+                        id: su_email
+                        text: "E-mail address"
+                    Labeled:
+                        id: su_password
+                        text: "Password (8+ characters)"
+                    SpinnerField:
+                        id: su_role
+                        text: "Account type"
+                        values: ["diver", "researcher"]
+                        selected: "diver"
+                    ActionButton:
+                        text: "Create account"
+                        on_release: root.do_signup()
+                    GhostButton:
+                        text: "I already have an account"
+                        on_release: root.mode = "signin"
+
+                # ---------- otp ----------
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(8)
+                    size_hint_y: None
+                    height: self.minimum_height
+                    opacity: 1 if root.mode == "otp" else 0
+                    disabled: root.mode != "otp"
+
+                    Label:
+                        text: "Enter the six-digit code for " + root.pending_user
+                        color: (0.75, 0.88, 0.90, 1)
+                        font_size: "12sp"
+                        size_hint_y: None
+                        height: dp(30)
+                        text_size: self.width, None
+                        halign: "left"
+                    Labeled:
+                        id: otp
+                        text: "Verification code"
+                    ActionButton:
+                        text: "Verify & continue"
+                        on_release: root.do_verify()
+
+                Label:
+                    text: "Demo accounts: reef_diver / reef12345 · dr_meera / verify12345"
+                    color: (0.55, 0.70, 0.74, 1)
+                    font_size: "10sp"
+                    size_hint_y: None
+                    height: dp(32)
+                    text_size: self.width, None
+                    halign: "left"
+
+                GhostButton:
+                    text: "Server settings"
+                    on_release: app.go("settings")
+
+# ------------------------------------------------------------
+<HomeScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: (0.96, 0.98, 0.99, 1)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(62)
+            padding: dp(14), dp(8)
+            canvas.before:
+                Color:
+                    rgba: (0.02, 0.13, 0.20, 1)
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "DeepReef"
+                bold: True
+                font_size: "20sp"
+                color: (1, 1, 1, 1)
+                halign: "left"
+                text_size: self.width, None
+            Label:
+                text: root.status
+                font_size: "10sp"
+                color: (0.65, 0.85, 0.88, 1)
+                halign: "right"
+                text_size: self.width, None
+
+        ScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                padding: dp(12)
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+
+                Label:
+                    text: root.greeting
+                    font_size: "12sp"
+                    color: (0.30, 0.42, 0.48, 1)
+                    size_hint_y: None
+                    height: dp(22)
+                    halign: "left"
+                    text_size: self.width, None
+
+                Label:
+                    text: "Reef pulse"
+                    bold: True
+                    font_size: "16sp"
+                    color: (0.04, 0.20, 0.27, 1)
+                    size_hint_y: None
+                    height: dp(28)
+                    halign: "left"
+                    text_size: self.width, None
+
+                RecycleView:
+                    size_hint_y: None
+                    height: (dp(48) * len(root.conditions)) if root.conditions else dp(50)
+                    viewclass: "Label"
+                    data: root.conditions_data
+
+                Label:
+                    text: "Latest coral news"
+                    bold: True
+                    font_size: "16sp"
+                    color: (0.04, 0.20, 0.27, 1)
+                    size_hint_y: None
+                    height: dp(28)
+                    halign: "left"
+                    text_size: self.width, None
+
+                RecycleView:
+                    size_hint_y: None
+                    height: (dp(58) * len(root.headlines)) if root.headlines else dp(50)
+                    viewclass: "Label"
+                    data: root.headlines_data
+
+                ActionButton:
+                    text: "Refresh live data"
+                    on_release: root.load()
+                ActionButton:
+                    text: "Report a sighting"
+                    on_release: app.go("report")
+                GhostButton:
+                    text: "Researcher dashboard"
+                    on_release: app.go("dashboard")
+                GhostButton:
+                    text: "Log out"
+                    on_release: app.do_logout()
+                GhostButton:
+                    text: "Server settings"
+                    on_release: app.go("settings")
+
+# ------------------------------------------------------------
+<ReportScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: (0.96, 0.98, 0.99, 1)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(58)
+            padding: dp(14), dp(8)
+            canvas.before:
+                Color:
+                    rgba: (0.02, 0.13, 0.20, 1)
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "Report a sighting"
+                bold: True
+                font_size: "18sp"
+                color: (1, 1, 1, 1)
+                halign: "left"
+                text_size: self.width, None
+            Button:
+                text: "Back"
+                size_hint_x: None
+                width: dp(74)
+                background_normal: ""
+                background_color: (0.10, 0.30, 0.36, 1)
+                font_size: "12sp"
+                on_release: app.go("home")
+
+        ScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                padding: dp(12)
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+
+                Label:
+                    text: root.message
+                    color: (0.55, 0.22, 0.10, 1)
+                    font_size: "12sp"
+                    size_hint_y: None
+                    height: dp(30) if root.message else dp(0)
+                    text_size: self.width, None
+                    halign: "left"
+
+                SpinnerField:
+                    id: site
+                    text: "Reef site"
+                    values: root.site_names
+                    selected: "Select a reef site…"
+
+                GhostButton:
+                    text: "Choose photograph"
+                    on_release: root.choose_photo()
+
+                Label:
+                    text: ("Selected: " + root.photo_name) if root.photo_name else "No photograph selected"
+                    font_size: "11sp"
+                    color: (0.35, 0.45, 0.50, 1)
+                    size_hint_y: None
+                    height: dp(26)
+                    halign: "left"
+                    text_size: self.width, None
+
+                Label:
+                    text: "Indicative classification: " + root.label + ("  (" + root.confidence + ")" if root.confidence else "")
+                    font_size: "12sp"
+                    bold: True
+                    color: (0.04, 0.30, 0.34, 1)
+                    size_hint_y: None
+                    height: dp(26)
+                    halign: "left"
+                    text_size: self.width, None
+
+                LabeledArea:
+                    id: notes
+                    text: "Field notes"
+
+                ActionButton:
+                    text: "Submit record"
+                    disabled: root.busy
+                    on_release: root.submit()
+
+# ------------------------------------------------------------
+<DashboardScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        canvas.before:
+            Color:
+                rgba: (0.96, 0.98, 0.99, 1)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(58)
+            padding: dp(14), dp(8)
+            canvas.before:
+                Color:
+                    rgba: (0.02, 0.13, 0.20, 1)
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Label:
+                text: "Researcher dashboard"
+                bold: True
+                font_size: "17sp"
+                color: (1, 1, 1, 1)
+                halign: "left"
+                text_size: self.width, None
+            Button:
+                text: "Back"
+                size_hint_x: None
+                width: dp(74)
+                background_normal: ""
+                background_color: (0.10, 0.30, 0.36, 1)
+                font_size: "12sp"
+                on_release: app.go("home")
+
+        Label:
+            text: root.status
+            font_size: "11sp"
+            color: (0.30, 0.42, 0.48, 1)
+            size_hint_y: None
+            height: dp(24)
+
+        ScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                padding: dp(10)
+                spacing: dp(8)
+                size_hint_y: None
+                height: self.minimum_height
+
+                RecycleView:
+                    size_hint_y: None
+                    height: (dp(90) * len(root.rows)) if root.rows else dp(70)
+                    viewclass: "RecordRow"
+                    data: root.rows_data
+
+                ActionButton:
+                    text: "Refresh"
+                    on_release: root.load()
+
+# ------------------------------------------------------------
+<SettingsScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(16)
+        spacing: dp(10)
+        canvas.before:
+            Color:
+                rgba: (0.96, 0.98, 0.99, 1)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "Server settings"
+            bold: True
+            font_size: "18sp"
+            color: (0.04, 0.20, 0.27, 1)
+            size_hint_y: None
+            height: dp(34)
+            halign: "left"
+            text_size: self.width, None
+
+        Label:
+            text: "Address of the DeepReef server. On a phone, use your computer's local address, e.g. http://192.168.1.5:8000"
+            font_size: "11sp"
+            color: (0.35, 0.45, 0.50, 1)
+            size_hint_y: None
+            height: dp(56)
+            text_size: self.width, None
+            halign: "left"
+
+        Labeled:
+            id: base_url
+            text: "Server address"
+
+        Label:
+            text: root.message
+            font_size: "12sp"
+            color: (0.04, 0.37, 0.30, 1)
+            size_hint_y: None
+            height: dp(24)
+            halign: "left"
+            text_size: self.width, None
+
+        ActionButton:
+            text: "Save"
+            on_release: root.save()
+        GhostButton:
+            text: "Back"
+            on_release: app.go("login")

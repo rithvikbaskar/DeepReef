@@ -1,0 +1,42 @@
+DeepReef — complete application
+===============================
+
+TWO APPS IN ONE FOLDER
+  Website  (multi-page, runs in any browser)
+  Mobile   (Python + Kivy, runs on a computer or an Android phone)
+
+QUICK START — WEBSITE
+  1. Open this folder in VS Code.
+  2. Terminal (Ctrl + `):        python server.py
+  3. Browser opens at http://localhost:8000
+
+QUICK START — MOBILE APP
+  1. Keep the server running (above).
+  2. New terminal:               cd mobile
+  3. Install once:               pip install -r requirements.txt
+  4. Run:                        python main.py
+
+DEMO ACCOUNTS (already in the database)
+  reef_diver     / reef12345      diver
+  coral_watcher  / coral12345     diver
+  dr_meera       / verify12345    researcher
+
+SAMPLE DATA
+  10 example sightings across 8 reef sites load automatically the first time
+  the server starts, together with the three demo accounts. Delete the data/
+  folder to start again, or run with DEEPREEF_SEED=0 to skip seeding.
+
+WHAT IS WHERE
+  server.py            backend (Python standard library only)
+  seed.py              sample accounts and sightings
+  sample_photos/       photographs used by the sample records
+  index.html           home: live reef temperature + news
+  news.html            full news feed
+  report.html          (cleared, as requested)
+  dashboard.html       researcher verification dashboard
+  login.html           sign in or create an account, with OTP
+  mobile/              the Python mobile app (see mobile/README_MOBILE.md)
+  DeepReef_Preview.html  single-file preview, no server needed
+  test_e2e.py          34 automated checks
+  test_seed.py         checks the sample data loads
+  README.md            full documentation

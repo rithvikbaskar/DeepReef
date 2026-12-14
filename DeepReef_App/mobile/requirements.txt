@@ -1,0 +1,3 @@
+# Mobile app dependencies (the web server itself needs nothing extra)
+kivy>=2.2
+pillow>=10.0

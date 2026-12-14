@@ -104,7 +104,7 @@ def db():
     return conn
 
 
-def init_db():
+def init_db(seed=True):
     os.makedirs(PHOTO_DIR, exist_ok=True)
     with db() as conn:
         conn.executescript("""
@@ -149,6 +149,14 @@ def init_db():
             created_at TEXT NOT NULL
         );
         """)
+
+    if seed:
+        try:
+            import seed as seed_mod
+            seed_mod.seed_demo(DB_PATH, hash_password, PHOTO_DIR,
+                               os.path.join(ROOT, "sample_photos"))
+        except Exception as exc:                      # noqa: BLE001
+            print("  [seed] skipped:", exc)
 
 
 # --------------------------------------------------------------------------

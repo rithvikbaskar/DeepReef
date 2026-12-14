@@ -509,10 +509,6 @@ Run <strong>python server.py</strong> for live news, accounts and saved records.
     <h1>Coral Reef Monitoring &amp; Restoration</h1>
     <p class="hero-sub">Live sea temperature across eight reef sites, sightings reported by divers,
        and every record checked by a researcher.</p>
-    <div class="hero-actions">
-      <a class="btn light" href="#view-report">Report a sighting</a>
-      <a class="btn outline" href="#view-news">News &amp; updates</a>
-    </div>
   </div>
 </section><div class="wrap">
   <section class="section">
@@ -597,78 +593,7 @@ Run <strong>python server.py</strong> for live news, accounts and saved records.
       </div>
     </div>
   </section>
-</div></section><section class="view" id="view-report"><div class="wrap">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:26px">
-      <div>
-        <p class="kicker">Field record</p>
-        <h1 style="margin-bottom:4px">Report a reef sighting</h1>
-        <p class="muted" style="margin:0">One photograph, one site, one observation. Records are reviewed by a researcher before they count.</p>
-      </div>
-      <span class="stamp" id="whoStamp"></span>
-    </div>
-
-    <div id="signinNotice" class="notice hidden">
-      You are not signed in. <a href="#view-login">Sign in as a diver</a> or
-      <a href="#view-login">create an account</a> to submit a record.
-    </div>
-
-    <div class="split">
-      <div class="card">
-        <form id="reportForm" novalidate>
-          <div class="field">
-            <label for="siteSelect">Reef site</label>
-            <select id="siteSelect" required>
-              <option value="">Loading sites…</option>
-            </select>
-            <div class="hint" id="siteCoords"></div>
-          </div>
-
-          <div class="field">
-            <label for="photoInput">Photograph</label>
-            <input type="file" id="photoInput" accept="image/*" capture="environment"
-                   style="width:100%;padding:9px;border:1px solid var(--line);border-radius:4px;background:#fff">
-            <div class="hint">A clear, well-lit frame of the colony. Images are resized before upload.</div>
-          </div>
-
-          <div class="field">
-            <label for="notes">Field notes</label>
-            <textarea id="notes" placeholder="Depth, extent of paling, algal colonisation, visibility, recent weather…" maxlength="1000"></textarea>
-            <div class="hint"><span id="noteCount">0</span>/1000 characters</div>
-          </div>
-
-          <div id="formMsg" class="msg error hidden"></div>
-          <button class="btn" type="submit" id="submitBtn">Submit record</button>
-          <a class="btn ghost" href="#view-dashboard" id="dashLink" style="margin-left:8px">View records</a>
-        </form>
-      </div>
-
-      <div>
-        <div class="card">
-          <h3 style="margin-top:0">Photograph preview</h3>
-          <div class="preview" id="preview">No photograph selected.</div>
-          <div class="result hidden" id="result">
-            <div class="lbl muted" style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase">Indicative classification</div>
-            <div class="label" id="resultLabel">—</div>
-            <div class="conf" id="resultConf"></div>
-            <p class="refs" style="margin:10px 0 0">
-              Colour and texture heuristic. A trained model can replace this step — the record format stays the same.
-            </p>
-          </div>
-        </div>
-        <div class="card" style="margin-top:20px">
-          <h3 style="margin-top:0">Recording guidance</h3>
-          <ul style="margin:0;padding-left:18px;font-size:.9rem;color:#33424c">
-            <li>Photograph in natural light, without flash</li>
-            <li>Include both healthy and affected colonies where possible</li>
-            <li>Note depth and the share of the colony affected</li>
-            <li>Never touch, stand on or fragment coral</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</div></section><section class="view" id="view-dashboard"><div class="wrap">
+</div></section><section class="view" id="view-report"><div class="wrap"></div></section><section class="view" id="view-dashboard"><div class="wrap">
   <div class="wrap">
     <div class="section-head" style="margin-bottom:26px">
       <div>

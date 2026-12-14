@@ -17,7 +17,7 @@ server.DB_PATH = os.path.join(TMP, "test.db")
 server.PHOTO_DIR = os.path.join(TMP, "photos")
 server.DATA_DIR = TMP
 os.makedirs(server.PHOTO_DIR, exist_ok=True)
-server.init_db()
+server.init_db(seed=False)   # the tests start from an empty database
 
 PORT = 8099
 httpd = server.ThreadingServer(("", PORT), server.Handler)
